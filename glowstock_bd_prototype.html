@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowStock BD • ৫ লাখ+ রয়্যালটি-ফ্রি ভিডিও | মাত্র ১০০ টাকা</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Noto+Sans+Bengali:wght@400;500;600&amp;display=swap');
+        
+        :root {
+            --primary: #6366f1;
+        }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans Bengali', system_ui, sans-serif;
+        }
+        
+        .light-glow {
+            box-shadow: 0 0 8px rgb(99 102 241 / 0.15),
+                        0 0 20px rgb(99 102 241 / 0.08);
+        }
+        
+        .glow-button {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 12px rgb(99 102 241 / 0.35),
+                        0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+        
+        .glow-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgb(99 102 241 / 0.45),
+                        0 20px 25px -5px rgb(0 0 0 / 0.1);
+        }
+        
+        .section-header {
+            font-size: 2.25rem;
+            line-height: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+        
+        .glass-light {
+            background: rgba(255,255,255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.7);
+        }
+        
+        .stock-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stock-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 
+                       0 8px 10px -6px rgb(0 0 0 / 0.1),
+                       0 0 15px rgb(99 102 241 / 0.1);
+        }
+        
+        .nav-active {
+            color: #6366f1;
+            font-weight: 600;
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, #6366f1, #818cf8);
+            color: white;
+            box-shadow: 0 0 15px rgb(99 102 241 / 0.4);
+        }
+        
+        .video-placeholder {
+            background: linear-gradient(145deg, #f1e7ff, #e0e7ff);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .video-placeholder::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(99,102,241,0.08) 0%, transparent 70%);
+        }
+        
+        .metric-value {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .faq-question {
+            transition: all 0.2s ease;
+        }
+        
+        .modal {
+            animation: modalPop 0.25s ease forwards;
+        }
+        
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 10px rgb(99 102 241 / 0.2);
+        }
+        
+        .category-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .stock-card:hover .category-icon {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="px-6 py-4 flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-11 h-11 bg-gradient-to-br from-indigo-600 to-violet-600 rounded-2xl flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                        <i class="fa-solid fa-video text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-3xl tracking-tighter">GlowStock</span>
+                        <span class="text-indigo-600 font-semibold text-xl">BD</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a href="#features" class="hover:text-indigo-600 transition-colors">ফিচারস</a>
+                    <a href="#categories" class="hover:text-indigo-600 transition-colors">ক্যাটাগরি</a>
+                    <a href="#how" class="hover:text-indigo-600 transition-colors">কিভাবে কাজ করে</a>
+                    <a href="#faq" class="hover:text-indigo-600 transition-colors">FAQ</a>
+                </div>
+                
+                <div class="flex items-center gap-x-3">
+                    <!-- Trust badge -->
+                    <div class="hidden sm:flex items-center bg-emerald-100 text-emerald-700 text-xs font-semibold px-3.5 py-1.5 rounded-3xl">
+                        <i class="fa-solid fa-check-double mr-1.5"></i>
+                        <span>১২,৪০০+ বিক্রি হয়েছে</span>
+                    </div>
+                    
+                    <button onclick="document.getElementById('buyModal').classList.remove('hidden'); document.getElementById('buyModal').classList.add('flex');"
+                            class="px-5 py-2.5 bg-white border border-slate-300 hover:border-indigo-300 text-slate-700 font-semibold rounded-3xl text-sm flex items-center gap-x-2 transition-all active:scale-[0.985]">
+                        <i class="fa-solid fa-shopping-cart"></i>
+                        <span class="hidden sm:inline">কিনুন</span>
+                    </button>
+                    
+                    <button onclick="document.getElementById('buyModal').classList.remove('hidden'); document.getElementById('buyModal').classList.add('flex');"
+                            class="glow-button px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-3xl text-sm flex items-center gap-x-2 shadow-lg">
+                        <span>এখনই কিনুন</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- HERO SECTION -->
+    <header class="max-w-screen-xl mx-auto px-6 pt-12 pb-16">
+        <div class="grid md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-7">
+                <div class="inline-flex items-center gap-x-2 bg-white border border-slate-200 shadow-sm px-4 py-1.5 rounded-3xl mb-6">
+                    <div class="flex -space-x-1">
+                        <div class="w-6 h-6 bg-emerald-500 rounded-full border-2 border-white"></div>
+                        <div class="w-6 h-6 bg-indigo-500 rounded-full border-2 border-white"></div>
+                        <div class="w-6 h-6 bg-violet-500 rounded-full border-2 border-white"></div>
+                    </div>
+                    <span class="text-xs font-semibold tracking-wider text-slate-600">TRUSTED BY 12K+ CREATORS</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl font-bold tracking-tighter leading-[1.05] mb-5">
+                    ৫ লাখ+ <span class="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">রয়্যালটি-ফ্রি</span><br>
+                    ভিডিও কালেকশন
+                </h1>
+                
+                <p class="max-w-lg text-xl text-slate-600 mb-8">
+                    মাত্র <span class="font-bold text-emerald-600">১০০ টাকায়</span> লাইফটাইম অ্যাক্সেস। 
+                    YouTube, Reels, TikTok, Ads, Films — সবকিছুর জন্য প্রফেশনাল ভিডিও।
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="document.getElementById('buyModal').classList.remove('hidden'); document.getElementById('buyModal').classList.add('flex');"
+                            class="glow-button flex-1 md:flex-none items-center justify-center px-10 py-4 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 transition-all text-white text-lg font-semibold rounded-3xl flex gap-x-3 shadow-xl shadow-indigo-500/30">
+                        <i class="fa-solid fa-lock mr-1"></i>
+                        <span>১০০ টাকায় এখনই কিনুন</span>
+                    </button>
+                    
+                    <button onclick="document.getElementById('categories').scrollIntoView({ behavior: 'smooth' })" 
+                            class="flex-1 md:flex-none items-center justify-center px-8 py-4 border border-slate-300 hover:bg-white transition-all font-semibold rounded-3xl flex gap-x-2 text-slate-700">
+                        <i class="fa-solid fa-play mr-2"></i>
+                        <span>স্যাম্পল দেখুন</span>
+                    </button>
+                </div>
+                
+                <div class="flex items-center gap-x-6 mt-8 text-sm">
+                    <div class="flex items-center gap-x-2 text-emerald-600">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span class="font-medium">১০০% Legal &amp; Pirate-Free</span>
+                    </div>
+                    <div class="text-slate-500">•</div>
+                    <div class="text-slate-600">Instant Google Drive Access</div>
+                </div>
+            </div>
+            
+            <!-- Hero visual -->
+            <div class="md:col-span-5 relative">
+                <div class="bg-white rounded-3xl shadow-2xl shadow-slate-300/60 border border-slate-100 p-3 light-glow">
+                    <div class="aspect-video bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl overflow-hidden relative flex items-center justify-center">
+                        <!-- Fake video player -->
+                        <div class="absolute inset-0 bg-[radial-gradient(#334155_0.8px,transparent_1px)] bg-[length:4px_4px]"></div>
+                        
+                        <div class="relative z-10 text-center">
+                            <div onclick="fakePlayVideo(this)" 
+                                 class="mx-auto w-20 h-20 flex items-center justify-center bg-white/95 hover:bg-white transition-all shadow-xl rounded-full cursor-pointer group">
+                                <i class="fa-solid fa-play text-indigo-600 ml-1 text-4xl group-active:scale-90 transition-transform"></i>
+                            </div>
+                            <p class="text-white/70 text-xs mt-4 tracking-[2px]">SAMPLE FROM COLLECTION</p>
+                        </div>
+                        
+                        <div class="absolute bottom-4 right-4 bg-black/60 text-white text-[10px] px-2.5 py-px rounded font-mono">4K • 60fps</div>
+                    </div>
+                </div>
+                
+                <div class="absolute -bottom-3 -right-3 bg-white px-4 py-2 rounded-2xl shadow border border-slate-100 flex items-center gap-x-2 text-sm">
+                    <div class="flex text-emerald-500">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <span class="font-semibold text-sm">12,487 creators bought today</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- TRUST / STATS BAR -->
+    <div class="max-w-screen-xl mx-auto px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-white border border-slate-200 rounded-3xl p-1 shadow-sm">
+            <div class="flex items-center justify-center gap-x-4 px-6 py-5">
+                <div>
+                    <div class="text-3xl font-bold text-slate-900 metric-value">5,12,000+</div>
+                    <div class="text-xs text-slate-500 tracking-wider">ROYALTY FREE VIDEOS</div>
+                </div>
+            </div>
+            <div class="flex items-center justify-center gap-x-4 px-6 py-5 border-l border-slate-100">
+                <div>
+                    <div class="text-3xl font-bold text-slate-900">98%</div>
+                    <div class="text-xs text-slate-500 tracking-wider">5 STAR RATING</div>
+                </div>
+            </div>
+            <div class="flex items-center justify-center gap-x-4 px-6 py-5 border-l border-slate-100">
+                <div>
+                    <div class="text-3xl font-bold text-emerald-600">24s</div>
+                    <div class="text-xs text-slate-500 tracking-wider">AVERAGE DELIVERY TIME</div>
+                </div>
+            </div>
+            <div class="flex items-center justify-center gap-x-4 px-6 py-5 border-l border-slate-100">
+                <div>
+                    <div class="text-3xl font-bold text-slate-900">১০০</div>
+                    <div class="text-xs text-slate-500 tracking-wider">TAKA ONLY • LIFETIME</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- FEATURES -->
+    <section id="features" class="max-w-screen-xl mx-auto px-6 pt-20 pb-12">
+        <div class="text-center mb-10">
+            <span class="px-4 py-1 text-xs font-bold tracking-[1.5px] bg-indigo-100 text-indigo-700 rounded-3xl">WHY CREATORS LOVE US</span>
+            <h2 class="section-header mt-3">সবকিছু এক জায়গায়</h2>
+            <p class="text-slate-600 mt-2 max-w-md mx-auto">একবার কিনুন, চিরকাল ব্যবহার করুন। কোনো subscription নেই।</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-5">
+            <div class="stock-card bg-white border border-slate-200 p-7 rounded-3xl">
+                <div class="w-12 h-12 bg-indigo-100 text-indigo-600 flex items-center justify-center rounded-2xl mb-5">
+                    <i class="fa-solid fa-infinity text-3xl"></i>
+                </div>
+                <h4 class="font-semibold text-xl mb-2">Lifetime Access</h4>
+                <p class="text-slate-600 text-[15px]">একবার পেমেন্ট করুন। লিংক চিরকাল আপনার। কোনো মাসিক ফি নেই।</p>
+            </div>
+            
+            <div class="stock-card bg-white border border-slate-200 p-7 rounded-3xl">
+                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 flex items-center justify-center rounded-2xl mb-5">
+                    <i class="fa-solid fa-download text-3xl"></i>
+                </div>
+                <h4 class="font-semibold text-xl mb-2">Instant Delivery</h4>
+                <p class="text-slate-600 text-[15px]">পেমেন্ট কনফার্ম হওয়ার সাথে সাথে Google Drive লিংক আপনার ইমেইলে + এখানে দেখতে পাবেন।</p>
+            </div>
+            
+            <div class="stock-card bg-white border border-slate-200 p-7 rounded-3xl">
+                <div class="w-12 h-12 bg-violet-100 text-violet-600 flex items-center justify-center rounded-2xl mb-5">
+                    <i class="fa-solid fa-shield-halved text-3xl"></i>
+                </div>
+                <h4 class="font-semibold text-xl mb-2">100% Legal &amp; Safe</h4>
+                <p class="text-slate-600 text-[15px]">সব ভিডিও royalty-free / copyright-free। বাণিজ্যিক ব্যবহারের জন্য সম্পূর্ণ অনুমোদিত।</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CATEGORIES -->
+    <section id="categories" class="max-w-screen-xl mx-auto px-6 pb-16">
+        <div class="flex items-end justify-between mb-8">
+            <div>
+                <h2 class="section-header">সব ক্যাটাগরি অন্তর্ভুক্ত</h2>
+                <p class="text-slate-600">৫ লাখ+ ভিডিও ১৮+ ক্যাটাগরিতে সাজানো</p>
+            </div>
+            <a href="#" onclick="document.getElementById('buyModal').classList.remove('hidden'); document.getElementById('buyModal').classList.add('flex');" 
+               class="hidden md:flex items-center text-sm font-semibold text-indigo-600 hover:text-indigo-700">সব দেখুন <i class="fa-solid fa-arrow-right ml-2"></i></a>
+        </div>
+        
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            <!-- Category cards -->
+            <div class="stock-card bg-white border border-slate-200 rounded-3xl p-5 flex flex-col items-center text-center hover:border-indigo-200">
+                <div class="category-icon w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-tree text-3xl"></i>
+                </div>
+                <div class="font-semibold">Nature &amp; Landscape</div>
+                <div class="text-xs text-emerald-600 mt-1">87,400+ videos</div>
+            </div>
+            
+            <div class="stock-card bg-white border border-slate-200 rounded-3xl p-5 flex flex-col items-center text-center hover:border-indigo-200">
+                <div class="category-icon w-14 h-14 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-briefcase text-3xl"></i>
+                </div>
+                <div class="font-semibold">Business &amp; Corporate</div>
+                <div class="text-xs text-blue-600 mt-1">64,200+ videos</div>
+            </div>
+            
+            <div class="stock-card bg-white border border-slate-200 rounded-3xl p-5 flex flex-col items-center text-center hover:border-indigo-200">
+                <div class="category-icon w-14 h-14 bg-pink-100 text-pink-600 rounded-2xl flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-users text-3xl"></i>
+                </div>
+                <div class="font-semibold">People &amp; Lifestyle</div>
+                <div class="text-xs text-pink-600 mt-1">92,800+ videos</div>
+            </div>
+            
+            <div class="stock-card bg-white border border-slate-200 rounded-3xl p-5 flex flex-col items-center text-center hover:border-indigo-200">
+                <div class="category-icon w-14 h-14 bg-violet-100 text-violet-600 rounded-2xl flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-microchip text-3xl"></i>
+                </div>
+                <div class="font-semibold">Technology</div>
+                <div class="text-xs text-violet-600 mt-1">41,300+ videos</div>
+            </div>
+            
+            <div class="stock-card bg-white border border-slate-200 rounded-3xl p-5 flex flex-col items-center text-center hover:border-indigo-200">
+                <div class="category-icon w-14 h-14 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-utensils text-3xl"></i>
+                </div>
+                <div class="font-semibold">Food &amp; Drink</div>
+                <div class="text-xs text-orange-600 mt-1">38,900+ videos</div>
+            </div>
+            
+            <div class="stock-card bg-white border border-slate-200 rounded-3xl p-5 flex flex-col items-center text-center hover:border-indigo-200">
+                <div class="category-icon w-14 h-14 bg-teal-100 text-teal-600 rounded-2xl flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-palette text-3xl"></i>
+                </div>
+                <div class="font-semibold">Abstract &amp; Background</div>
+                <div class="text-xs text-teal-600 mt-1">76,500+ videos</div>
+            </div>
+        </div>
+        
+        <p class="text-center text-xs text-slate-500 mt-6">+ আরও ১২টি ক্যাটাগরি (Sports, Travel, Wedding, Medical, Education ইত্যাদি)</p>
+    </section>
+    
+    <!-- PRICING -->
+    <section class="max-w-screen-xl mx-auto px-6 pb-20">
+        <div class="max-w-lg mx-auto">
+            <div class="bg-white border border-slate-200 shadow-xl shadow-slate-200/60 rounded-3xl p-1">
+                <div class="bg-gradient-to-br from-indigo-600 to-violet-600 rounded-[22px] p-8 text-white text-center">
+                    <div class="uppercase tracking-[3px] text-xs font-bold opacity-75 mb-1">ONE TIME PAYMENT • LIFETIME ACCESS</div>
+                    
+                    <div class="flex items-baseline justify-center gap-x-1 mt-2 mb-1">
+                        <span class="text-7xl font-bold tracking-tighter">১০০</span>
+                        <span class="text-3xl font-semibold">টাকা</span>
+                    </div>
+                    
+                    <div class="text-indigo-200 text-sm mb-6">সাধারণত ৫,০০০+ টাকার কালেকশন • আজকের স্পেশাল প্রাইস</div>
+                    
+                    <button onclick="document.getElementById('buyModal').classList.remove('hidden'); document.getElementById('buyModal').classList.add('flex');"
+                            class="w-full py-4 bg-white text-indigo-700 font-extrabold text-lg rounded-3xl flex items-center justify-center gap-x-3 active:scale-[0.985] transition-all">
+                        <span>এখনই কিনুন — ইনস্ট্যান্ট অ্যাক্সেস</span>
+                    </button>
+                    
+                    <div class="flex justify-center gap-x-5 text-xs mt-5 text-indigo-200">
+                        <div class="flex items-center gap-x-1"><i class="fa-solid fa-check"></i> <span>No subscription</span></div>
+                        <div class="flex items-center gap-x-1"><i class="fa-solid fa-check"></i> <span>Instant link</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center text-[10px] text-slate-500 mt-4">পেমেন্টের পর লিংক তাৎক্ষণিকভাবে পাবেন • ৩০ দিনের মানি ব্যাক গ্যারান্টি</div>
+        </div>
+    </section>
+    
+    <!-- HOW IT WORKS -->
+    <section id="how" class="bg-white border-y border-slate-100 py-16">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="section-header">মাত্র ৩ ধাপে আপনার কালেকশন পান</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <!-- Step 1 -->
+                <div class="text-center">
+                    <div class="step-number mx-auto w-14 h-14 flex items-center justify-center rounded-2xl text-3xl font-black mb-5">1</div>
+                    <div class="font-semibold text-xl mb-2">কিনুন</div>
+                    <p class="text-slate-600 text-sm px-4">১০০ টাকা bKash, Nagad অথবা USDT দিয়ে পেমেন্ট করুন।</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="step-number mx-auto w-14 h-14 flex items-center justify-center rounded-2xl text-3xl font-black mb-5">2</div>
+                    <div class="font-semibold text-xl mb-2">পেমেন্ট কনফার্ম করুন</div>
+                    <p class="text-slate-600 text-sm px-4">Transaction ID / স্ক্রিনশট দিন। আমরা ২৪ সেকেন্ডের মধ্যে ভেরিফাই করব।</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="step-number mx-auto w-14 h-14 flex items-center justify-center rounded-2xl text-3xl font-black mb-5">3</div>
+                    <div class="font-semibold text-xl mb-2">লিংক পান</div>
+                    <p class="text-slate-600 text-sm px-4">Google Drive লিংক তাৎক্ষণিকভাবে আপনার ইমেইলে + এই পেজে দেখতে পাবেন।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- TESTIMONIALS -->
+    <section class="max-w-screen-xl mx-auto px-6 py-16">
+        <div class="text-center mb-9">
+            <h2 class="section-header">যারা কিনেছে তাদের কথা</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-5">
+            <div class="bg-white border border-slate-200 p-6 rounded-3xl">
+                <div class="flex gap-x-1 text-amber-400 mb-4">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <p class="text-sm">"YouTube Shorts এর জন্য অসাধারণ কালেকশন। ১০০ টাকায় এত ভালো কোয়ালিটির ভিডিও পাওয়া যায় বলে ভাবিনি। ধন্যবাদ!"</p>
+                <div class="mt-5 flex items-center gap-x-3">
+                    <div class="w-9 h-9 bg-slate-200 rounded-full overflow-hidden"><img src="https://i.pravatar.cc/36?img=28" class="w-full h-full object-cover"></div>
+                    <div>
+                        <div class="font-semibold text-sm">Tanvir Ahmed</div>
+                        <div class="text-xs text-slate-500">YouTuber • 142K subs</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white border border-slate-200 p-6 rounded-3xl">
+                <div class="flex gap-x-1 text-amber-400 mb-4">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-sm">"Reels এবং Facebook Ads এর জন্য প্রচুর ভিডিও পেয়েছি। কোয়ালিটি অনেক ভালো। ডেলিভারি ও সাপোর্ট দারুণ।"</p>
+                <div class="mt-5 flex items-center gap-x-3">
+                    <div class="w-9 h-9 bg-slate-200 rounded-full overflow-hidden"><img src="https://i.pravatar.cc/36?img=47" class="w-full h-full object-cover"></div>
+                    <div>
+                        <div class="font-semibold text-sm">Nusrat Jahan</div>
+                        <div class="text-xs text-slate-500">Digital Marketer • Dhaka</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white border border-slate-200 p-6 rounded-3xl">
+                <div class="flex gap-x-1 text-amber-400 mb-4">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-sm">"আমার এডিটিং এজেন্সির জন্য কিনেছি। ক্লায়েন্টদের প্রজেক্টে ব্যবহার করছি। সব ভিডিও high quality এবং commercial use এর জন্য safe।"</p>
+                <div class="mt-5 flex items-center gap-x-3">
+                    <div class="w-9 h-9 bg-slate-200 rounded-full overflow-hidden"><img src="https://i.pravatar.cc/36?img=12" class="w-full h-full object-cover"></div>
+                    <div>
+                        <div class="font-semibold text-sm">Rakibul Islam</div>
+                        <div class="text-xs text-slate-500">Video Editor • Bogura</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ -->
+    <section id="faq" class="max-w-screen-xl mx-auto px-6 pb-20">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="section-header text-center mb-8">প্রশ্নোত্তর</h2>
+            
+            <div class="space-y-3">
+                <details class="group bg-white border border-slate-200 px-6 py-4 rounded-3xl">
+                    <summary class="faq-question flex justify-between items-center cursor-pointer font-semibold text-[15px]">
+                        ভিডিওগুলো কি সত্যিই copyright-free?
+                        <i class="fa-solid fa-chevron-down group-open:rotate-180 transition-transform text-indigo-500"></i>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-600">হ্যাঁ। সব ভিডিও royalty-free এবং commercial use এর জন্য লাইসেন্সকৃত। আপনি YouTube, Ads, Client প্রজেক্ট সব জায়গায় ব্যবহার করতে পারবেন।</p>
+                </details>
+                
+                <details class="group bg-white border border-slate-200 px-6 py-4 rounded-3xl">
+                    <summary class="faq-question flex justify-between items-center cursor-pointer font-semibold text-[15px]">
+                        লিংক কিভাবে পাবো? কতক্ষণ লাগবে?
+                        <i class="fa-solid fa-chevron-down group-open:rotate-180 transition-transform text-indigo-500"></i>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-600">পেমেন্ট ভেরিফাই হওয়ার সাথে সাথে (সাধারণত ৩০ সেকেন্ড — ২ মিনিট) আপনার ইমেইলে এবং এই ওয়েবসাইটে লিংক দেখতে পাবেন।</p>
+                </details>
+                
+                <details class="group bg-white border border-slate-200 px-6 py-4 rounded-3xl">
+                    <summary class="faq-question flex justify-between items-center cursor-pointer font-semibold text-[15px]">
+                        Google Drive এ সব ভিডিও আছে?
+                        <i class="fa-solid fa-chevron-down group-open:rotate-180 transition-transform text-indigo-500"></i>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-600">হ্যাঁ। সুন্দর করে ফোল্ডার আকারে সাজানো আছে। আপনি সরাসরি ডাউনলোড করতে পারবেন অথবা Google Drive এ রেখে এডিটিং করতে পারবেন।</p>
+                </details>
+                
+                <details class="group bg-white border border-slate-200 px-6 py-4 rounded-3xl">
+                    <summary class="faq-question flex justify-between items-center cursor-pointer font-semibold text-[15px]">
+                        কি ধরনের ভিডিও আছে? রেজোলিউশন কেমন?
+                        <i class="fa-solid fa-chevron-down group-open:rotate-180 transition-transform text-indigo-500"></i>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-600">4K, 1080p, 720p সব আছে। Nature, Corporate, Cinematic, Abstract, People, Food, Technology — প্রায় সব ধরনের কনটেন্ট পাবেন।</p>
+                </details>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FINAL CTA -->
+    <div class="bg-gradient-to-br from-slate-900 to-slate-950 py-14">
+        <div class="max-w-screen-xl mx-auto px-6 text-center">
+            <h3 class="text-white text-3xl font-bold tracking-tight">আজই আপনার কনটেন্টকে প্রফেশনাল করুন</h3>
+            <p class="text-slate-400 mt-2 mb-6">৫ লাখ+ ভিডিও • মাত্র ১০০ টাকা • লাইফটাইম</p>
+            
+            <button onclick="document.getElementById('buyModal').classList.remove('hidden'); document.getElementById('buyModal').classList.add('flex');"
+                    class="glow-button inline-flex items-center px-10 py-4 bg-white text-slate-900 font-extrabold text-lg rounded-3xl active:scale-[0.985]">
+                এখনই কিনুন
+            </button>
+        </div>
+    </div>
+    
+    <footer class="bg-white border-t border-slate-100 py-8 text-center text-xs text-slate-500">
+        <div class="max-w-screen-xl mx-auto px-6">
+            © 2026 GlowStock BD • Made with ❤️ in Bangladesh<br>
+            <span class="text-[10px]">All videos are properly licensed for commercial use. Support: <a href="https://t.me/auramemsa" class="text-indigo-600">@auramemsa</a></span>
+        </div>
+    </footer>
+    
+    <!-- BUY MODAL -->
+    <div id="buyModal" onclick="if (event.target.id === 'buyModal') closeModal()" class="hidden fixed inset-0 bg-black/70 z-[100] items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
+            
+            <!-- Modal Header -->
+            <div class="px-6 pt-6 pb-4 flex items-center justify-between border-b">
+                <div>
+                    <div class="font-bold text-2xl tracking-tight">GlowStock BD</div>
+                    <div class="text-emerald-600 text-sm font-semibold">১০০ টাকা • Lifetime Access</div>
+                </div>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 w-9 h-9 flex items-center justify-center">
+                    <i class="fa-solid fa-times text-2xl"></i>
+                </button>
+            </div>
+            
+            <div class="p-6">
+                <!-- Email -->
+                <div class="mb-5">
+                    <label class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">আপনার ইমেইল (লিংক পাঠানো হবে)</label>
+                    <input id="buyerEmail" type="email" value="yourname@gmail.com" 
+                           class="w-full border border-slate-300 focus:border-indigo-400 transition-colors px-4 py-3 rounded-2xl text-sm outline-none">
+                </div>
+                
+                <!-- Payment Method Selection -->
+                <div class="mb-4">
+                    <label class="block text-xs font-bold tracking-wider text-slate-500 mb-2">পেমেন্ট মেথড বেছে নিন</label>
+                    
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="selectPaymentMethod('bkash')" id="btn-bkash"
+                                class="payment-method-btn active flex flex-col items-center justify-center border border-indigo-600 bg-indigo-50 text-indigo-700 rounded-2xl py-3 text-xs font-semibold">
+                            <i class="fa-solid fa-mobile-alt text-xl mb-1"></i>
+                            <span>bKash</span>
+                        </button>
+                        
+                        <button onclick="selectPaymentMethod('nagad')" id="btn-nagad"
+                                class="payment-method-btn flex flex-col items-center justify-center border border-slate-200 hover:border-slate-300 rounded-2xl py-3 text-xs font-semibold">
+                            <i class="fa-solid fa-wallet text-xl mb-1"></i>
+                            <span>Nagad</span>
+                        </button>
+                        
+                        <button onclick="selectPaymentMethod('crypto')" id="btn-crypto"
+                                class="payment-method-btn flex flex-col items-center justify-center border border-slate-200 hover:border-slate-300 rounded-2xl py-3 text-xs font-semibold">
+                            <i class="fa-brands fa-bitcoin text-xl mb-1"></i>
+                            <span>USDT</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- bKash Form -->
+                <div id="form-bkash" class="payment-form">
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 mb-4 text-sm">
+                        <div class="font-semibold text-emerald-700 mb-1 flex items-center gap-x-2">
+                            <i class="fa-solid fa-info-circle"></i> 
+                            <span>bKash এ পাঠান</span>
+                        </div>
+                        <div class="font-mono text-lg font-bold text-emerald-800">017XX-XXXXXX</div>
+                        <div class="text-xs text-emerald-600 mt-0.5">নাম: GlowStock BD • Reference: আপনার ইমেইল</div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-xs font-semibold text-slate-500">আপনার bKash নাম্বার</label>
+                            <input id="bkashPhone" type="tel" placeholder="017XXXXXXXX" class="mt-1 w-full border px-4 py-2.5 rounded-2xl text-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs font-semibold text-slate-500">Transaction ID</label>
+                            <input id="bkashTrx" type="text" placeholder="8H7K2P9Q" class="mt-1 w-full border px-4 py-2.5 rounded-2xl text-sm font-mono">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Nagad Form -->
+                <div id="form-nagad" class="payment-form hidden">
+                    <div class="bg-orange-50 border border-orange-100 rounded-2xl p-4 mb-4 text-sm">
+                        <div class="font-semibold text-orange-700 mb-1 flex items-center gap-x-2">
+                            <i class="fa-solid fa-info-circle"></i> 
+                            <span>Nagad এ পাঠান</span>
+                        </div>
+                        <div class="font-mono text-lg font-bold text-orange-800">019XX-XXXXXX</div>
+                        <div class="text-xs text-orange-600 mt-0.5">Reference: আপনার ইমেইল লিখুন</div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-xs font-semibold text-slate-500">আপনার Nagad নাম্বার</label>
+                            <input id="nagadPhone" type="tel" placeholder="019XXXXXXXX" class="mt-1 w-full border px-4 py-2.5 rounded-2xl text-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs font-semibold text-slate-500">Transaction ID</label>
+                            <input id="nagadTrx" type="text" placeholder="NGD9X7K2" class="mt-1 w-full border px-4 py-2.5 rounded-2xl text-sm font-mono">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Crypto Form -->
+                <div id="form-crypto" class="payment-form hidden">
+                    <div class="bg-slate-900 text-white rounded-2xl p-4 mb-4 text-sm">
+                        <div class="flex justify-between items-center mb-2">
+                            <div>
+                                <div class="text-xs opacity-70">Send exactly</div>
+                                <div class="font-mono text-xl font-bold">~0.82 USDT</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-[10px] opacity-60">TRC20 Network</div>
+                                <div class="font-bold">USDT</div>
+                            </div>
+                        </div>
+                        <div class="font-mono text-xs bg-black/40 p-2.5 rounded-xl break-all">TYourUSDTTRC20AddressHere1234567890</div>
+                        <div class="text-[10px] mt-1.5 opacity-60">Memo / Tag: <span class="font-mono">GLOWSTOCK</span></div>
+                    </div>
+                    
+                    <div>
+                        <label class="text-xs font-semibold text-slate-500">Transaction Hash (TXID)</label>
+                        <input id="cryptoTx" type="text" placeholder="0xabc123..." class="mt-1 w-full border px-4 py-2.5 rounded-2xl text-sm font-mono">
+                    </div>
+                </div>
+                
+                <!-- Submit Button -->
+                <button onclick="submitPaymentProof()"
+                        class="mt-6 w-full py-[17px] bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 transition-all text-white font-extrabold rounded-3xl flex items-center justify-center gap-x-2 text-[15px]">
+                    <i class="fa-solid fa-check-double"></i>
+                    <span id="submitBtnText">পেমেন্ট প্রুফ সাবমিট করুন</span>
+                </button>
+                
+                <div class="text-center mt-4">
+                    <div class="text-[10px] text-slate-400">পেমেন্ট ভেরিফাই হলে লিংক তাৎক্ষণিক দেখতে পাবেন</div>
+                </div>
+            </div>
+            
+            <!-- Success State (hidden initially) -->
+            <div id="successState" class="hidden px-6 pb-8 text-center">
+                <div class="mx-auto w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-5">
+                    <i class="fa-solid fa-check text-4xl"></i>
+                </div>
+                
+                <div class="font-bold text-2xl tracking-tight text-emerald-700">ধন্যবাদ! অর্ডার কনফার্ম হয়েছে</div>
+                <p class="text-sm text-slate-600 mt-1">আপনার Google Drive অ্যাক্সেস লিংক প্রস্তুত।</p>
+                
+                <div class="my-6 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-left">
+                    <div class="text-xs uppercase tracking-widest text-emerald-600 font-bold mb-1">YOUR ACCESS LINK</div>
+                    <a id="driveLink" href="https://drive.google.com/drive/folders/YOUR_FOLDER_ID_HERE" target="_blank"
+                       class="font-mono text-emerald-700 hover:text-emerald-800 text-sm break-all underline decoration-dotted">
+                        https://drive.google.com/drive/folders/YOUR_FOLDER_ID_HERE
+                    </a>
+                    <div class="text-[10px] text-emerald-600 mt-3">লিংক শেয়ার করবেন না • শুধু আপনার জন্য</div>
+                </div>
+                
+                <button onclick="closeModal()" 
+                        class="text-sm font-semibold px-8 py-2.5 border border-emerald-300 text-emerald-700 hover:bg-emerald-50 rounded-3xl">
+                    বন্ধ করুন
+                </button>
+            </div>
+            
+        </div>
+    </div>
+    
+    <script>
+        // Tailwind script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#6366f1');
+        }
+        
+        // Payment method selection
+        let currentMethod = 'bkash';
+        
+        function selectPaymentMethod(method) {
+            currentMethod = method;
+            
+            // Hide all forms
+            document.querySelectorAll('.payment-form').forEach(el => el.classList.add('hidden'));
+            
+            // Deactivate all buttons
+            document.querySelectorAll('.payment-method-btn').forEach(btn => {
+                btn.classList.remove('active', 'border-indigo-600', 'bg-indigo-50', 'text-indigo-700');
+                btn.classList.add('border-slate-200');
+            });
+            
+            // Show selected form + activate button
+            if (method === 'bkash') {
+                document.getElementById('form-bkash').classList.remove('hidden');
+                document.getElementById('btn-bkash').classList.add('active', 'border-indigo-600', 'bg-indigo-50', 'text-indigo-700');
+                document.getElementById('btn-bkash').classList.remove('border-slate-200');
+            } else if (method === 'nagad') {
+                document.getElementById('form-nagad').classList.remove('hidden');
+                document.getElementById('btn-nagad').classList.add('active', 'border-indigo-600', 'bg-indigo-50', 'text-indigo-700');
+                document.getElementById('btn-nagad').classList.remove('border-slate-200');
+            } else if (method === 'crypto') {
+                document.getElementById('form-crypto').classList.remove('hidden');
+                document.getElementById('btn-crypto').classList.add('active', 'border-indigo-600', 'bg-indigo-50', 'text-indigo-700');
+                document.getElementById('btn-crypto').classList.remove('border-slate-200');
+            }
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('buyModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+            
+            // Reset to initial state
+            setTimeout(() => {
+                document.getElementById('successState').classList.add('hidden');
+                document.querySelector('.p-6').classList.remove('hidden');
+                
+                // Reset forms if needed
+                document.getElementById('submitBtnText').innerHTML = 'পেমেন্ট প্রুফ সাবমিট করুন';
+            }, 300);
+        }
+        
+        function submitPaymentProof() {
+            const email = document.getElementById('buyerEmail').value.trim();
+            if (!email || !email.includes('@')) {
+                alert('দয়া করে সঠিক ইমেইল দিন');
+                return;
+            }
+            
+            const btnText = document.getElementById('submitBtnText');
+            btnText.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> ভেরিফাই করা হচ্ছে...';
+            
+            // Simulate verification delay
+            setTimeout(() => {
+                // Hide form area
+                document.querySelector('.p-6').classList.add('hidden');
+                
+                // Show success
+                const success = document.getElementById('successState');
+                success.classList.remove('hidden');
+                
+                // Set the real drive link (user should replace)
+                const driveLinkEl = document.getElementById('driveLink');
+                // IMPORTANT: User needs to replace this with their actual Google Drive folder link
+                driveLinkEl.href = "https://drive.google.com/drive/folders/YOUR_REAL_FOLDER_ID_HERE?usp=sharing";
+                driveLinkEl.textContent = "https://drive.google.com/drive/folders/YOUR_REAL_FOLDER_ID_HERE";
+                
+                // Optional: You can also send email here via backend later
+                console.log('%c[Prototype] Payment verified for: ' + email, 'color:#166534');
+                
+            }, 1450);
+        }
+        
+        function fakePlayVideo(element) {
+            const originalHTML = element.innerHTML;
+            element.innerHTML = `<i class="fa-solid fa-pause text-indigo-600 text-4xl"></i>`;
+            
+            setTimeout(() => {
+                alert('এটি শুধু ডেমো। আসল সাইটে এখানে কালেকশনের স্যাম্পল ভিডিও দেখানো হবে।');
+                element.innerHTML = originalHTML;
+            }, 1600);
+        }
+        
+        function initializePaymentForms() {
+            // Default to bKash
+            document.getElementById('form-bkash').classList.remove('hidden');
+            document.getElementById('btn-bkash').classList.add('active', 'border-indigo-600', 'bg-indigo-50', 'text-indigo-700');
+            
+            // Pre-fill a demo email
+            const emailInput = document.getElementById('buyerEmail');
+            if (emailInput.value === 'yourname@gmail.com') {
+                // keep placeholder or set a demo
+            }
+            
+            // Keyboard support for modal close
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape") {
+                    const modal = document.getElementById('buyModal');
+                    if (!modal.classList.contains('hidden')) {
+                        closeModal();
+                    }
+                }
+            });
+            
+            // Make sure only one payment form is visible initially
+            console.log('%c[GlowStock Prototype] Light glow UI initialized successfully', 'color:#64748b');
+        }
+        
+        // Initialize everything
+        function init() {
+            initializeTailwind();
+            initializePaymentForms();
+            
+            // Bonus: Show a subtle glow hint on hero button after 4 seconds
+            setTimeout(() => {
+                const heroBtn = document.querySelector('header .glow-button');
+                if (heroBtn) {
+                    heroBtn.style.boxShadow = '0 0 25px rgb(99 102 241 / 0.55), 0 10px 15px -3px rgb(0 0 0 / 0.1)';
+                    setTimeout(() => {
+                        if (heroBtn) heroBtn.style.boxShadow = '0 0 12px rgb(99 102 241 / 0.35), 0 10px 15px -3px rgb(0 0 0 / 0.1)';
+                    }, 2200);
+                }
+            }, 4200);
+            
+            // Easter egg: Click logo to scroll top
+            const logo = document.querySelector('nav .flex.items-center');
+            if (logo) {
+                logo.style.cursor = 'pointer';
+                logo.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+            }
+        }
+        
+        window.onload = init;
+        
+        // Expose for console debugging if needed
+        window.GlowStock = { closeModal, selectPaymentMethod };
+    </script>
+</body>
+</html>

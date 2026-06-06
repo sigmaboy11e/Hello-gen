@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowStock BD • Google Sign-In + My Purchases</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        body { font-family: 'Inter', 'Noto Sans Bengali', system-ui, sans-serif; }
+        .glow-button {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 12px rgb(99 102 241 / 0.35);
+        }
+        .glow-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgb(99 102 241 / 0.45);
+        }
+        .section-header { font-size: 2.1rem; line-height: 2.4rem; font-weight: 700; }
+        .stock-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .stock-card:hover { transform: translateY(-6px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-screen-xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-violet-600 rounded-2xl flex items-center justify-center">
+                    <i class="fa-solid fa-video text-white text-2xl"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-3xl tracking-tighter">GlowStock</span>
+                    <span class="text-indigo-600 font-semibold text-xl">BD</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-x-4">
+                <!-- User Info (hidden until login) -->
+                <div id="userInfo" class="hidden items-center gap-x-3">
+                    <img id="userPhoto" class="w-9 h-9 rounded-full border" alt="User photo">
+                    <div>
+                        <div id="userName" class="font-semibold text-sm"></div>
+                        <div id="userEmail" class="text-xs text-slate-500"></div>
+                    </div>
+                    <button onclick="signOut()" 
+                            class="text-xs px-3 py-1.5 border border-slate-300 hover:bg-slate-100 rounded-2xl font-medium">
+                        Sign Out
+                    </button>
+                </div>
+
+                <!-- Sign in button -->
+                <div id="signInButton" class="hidden">
+                    <div id="g_id_onload"
+                         data-client_id="YOUR_GOOGLE_CLIENT_ID_HERE"
+                         data-callback="handleGoogleSignIn"
+                         data-auto_select="false">
+                    </div>
+                    <div class="g_id_signin" data-type="standard" data-size="large" data-theme="outline"></div>
+                </div>
+
+                <button onclick="showMyPurchases()" 
+                        class="px-5 py-2.5 bg-white border border-slate-300 hover:border-indigo-300 text-slate-700 font-semibold rounded-3xl text-sm flex items-center gap-x-2">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>My Purchases</span>
+                </button>
+
+                <button onclick="document.getElementById('buyModal').classList.remove('hidden'); document.getElementById('buyModal').classList.add('flex');"
+                        class="glow-button px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-3xl text-sm flex items-center gap-x-2">
+                    <span>Buy Now - ১০০ টাকা</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO (same as before, shortened for space) -->
+    <header class="max-w-screen-xl mx-auto px-6 pt-12 pb-10">
+        <div class="text-center">
+            <h1 class="text-5xl md:text-6xl font-bold tracking-tighter mb-4">
+                ৫ লাখ+ রয়্যালটি-ফ্রি ভিডিও<br>
+                <span class="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">মাত্র ১০০ টাকায়</span>
+            </h1>
+            <p class="text-xl text-slate-600 max-w-md mx-auto">Google দিয়ে Sign In করো। কিনো। Admin approve করলেই তোমার Dashboard-এ লিংক পাবে।</p>
+            
+            <div class="mt-8 flex justify-center gap-x-4">
+                <button onclick="document.getElementById('buyModal').classList.remove('hidden'); document.getElementById('buyModal').classList.add('flex');"
+                        class="glow-button px-10 py-4 bg-indigo-600 text-white font-extrabold text-lg rounded-3xl">
+                    এখনই কিনুন
+                </button>
+                <button onclick="showMyPurchases()" 
+                        class="px-8 py-4 border border-slate-300 font-semibold rounded-3xl flex items-center gap-x-2">
+                    <i class="fa-solid fa-user"></i> My Dashboard
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- FEATURES (simplified) -->
+    <section class="max-w-screen-xl mx-auto px-6 pb-16">
+        <div class="grid md:grid-cols-3 gap-5">
+            <div class="bg-white border p-6 rounded-3xl">
+                <div class="text-indigo-600 mb-3"><i class="fa-solid fa-user-check text-3xl"></i></div>
+                <h4 class="font-semibold text-xl">Google Sign-In</h4>
+                <p class="text-sm text-slate-600 mt-1">সহজে Sign In করো। তোমার সব কেনাকাটা এক জায়গায় থাকবে।</p>
+            </div>
+            <div class="bg-white border p-6 rounded-3xl">
+                <div class="text-emerald-600 mb-3"><i class="fa-solid fa-check-double text-3xl"></i></div>
+                <h4 class="font-semibold text-xl">Admin Approval</h4>
+                <p class="text-sm text-slate-600 mt-1">পেমেন্টের পর Admin approve করলেই তোমার Dashboard-এ লিংক চলে আসবে।</p>
+            </div>
+            <div class="bg-white border p-6 rounded-3xl">
+                <div class="text-violet-600 mb-3"><i class="fa-solid fa-link text-3xl"></i></div>
+                <h4 class="font-semibold text-xl">Instant Access</h4>
+                <p class="text-sm text-slate-600 mt-1">Approve হওয়ার সাথে সাথে Google Drive লিংক পাবে।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MY PURCHASES MODAL -->
+    <div id="myPurchasesModal" onclick="if (event.target.id === 'myPurchasesModal') hideMyPurchases()" 
+         class="hidden fixed inset-0 bg-black/70 z-[100] items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden">
+            <div class="px-6 py-5 border-b flex justify-between items-center">
+                <div class="font-bold text-2xl">My Purchases</div>
+                <button onclick="hideMyPurchases()" class="text-3xl leading-none text-slate-400 hover:text-slate-600">&times;</button>
+            </div>
+            
+            <div class="p-6" id="purchasesContent">
+                <div id="notLoggedIn" class="text-center py-8">
+                    <i class="fa-solid fa-user-lock text-5xl text-slate-300 mb-4"></i>
+                    <p class="text-slate-600">Google দিয়ে Sign In করো তোমার কেনা ভিডিও দেখতে।</p>
+                    <button onclick="hideMyPurchases(); document.getElementById('signInButton').classList.remove('hidden');" 
+                            class="mt-4 px-6 py-2 bg-indigo-600 text-white rounded-2xl text-sm font-semibold">
+                        Sign in with Google
+                    </button>
+                </div>
+                
+                <div id="loggedInPurchases" class="hidden">
+                    <div class="flex items-center gap-x-3 mb-5">
+                        <img id="dashPhoto" class="w-10 h-10 rounded-full">
+                        <div>
+                            <div id="dashName" class="font-semibold"></div>
+                            <div id="dashEmail" class="text-sm text-slate-500"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="ordersList" class="space-y-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUY MODAL (same as before with small improvements) -->
+    <div id="buyModal" onclick="if (event.target.id === 'buyModal') closeBuyModal()" class="hidden fixed inset-0 bg-black/70 z-[100] items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
+            <div class="px-6 pt-6 pb-4 flex justify-between border-b">
+                <div>
+                    <div class="font-bold text-2xl">Buy GlowStock BD</div>
+                    <div class="text-emerald-600 font-semibold">১০০ টাকা • Lifetime</div>
+                </div>
+                <button onclick="closeBuyModal()" class="text-3xl text-slate-400">&times;</button>
+            </div>
+            
+            <div class="p-6">
+                <div class="mb-4">
+                    <label class="text-xs font-bold text-slate-500">আপনার ইমেইল</label>
+                    <input id="buyerEmail" type="email" class="w-full border px-4 py-3 rounded-2xl text-sm" placeholder="your@email.com">
+                </div>
+                
+                <div class="mb-4">
+                    <label class="text-xs font-bold text-slate-500 mb-2 block">পেমেন্ট মেথড</label>
+                    <div class="grid grid-cols-3 gap-2 text-sm">
+                        <button onclick="selectPaymentMethod('bkash')" id="btn-bkash"
+                                class="payment-method-btn active border border-indigo-600 bg-indigo-50 text-indigo-700 rounded-2xl py-2 font-semibold">bKash</button>
+                        <button onclick="selectPaymentMethod('nagad')" id="btn-nagad"
+                                class="payment-method-btn border border-slate-200 rounded-2xl py-2 font-semibold">Nagad</button>
+                        <button onclick="selectPaymentMethod('crypto')" id="btn-crypto"
+                                class="payment-method-btn border border-slate-200 rounded-2xl py-2 font-semibold">USDT</button>
+                    </div>
+                </div>
+                
+                <!-- Payment forms same as prototype -->
+                <div id="form-bkash" class="payment-form">
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 text-sm mb-4">
+                        bKash: <span class="font-mono font-bold">017XX-XXXXXX</span><br>
+                        Reference: তোমার ইমেইল
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <input id="bkashPhone" placeholder="bKash নাম্বার" class="border px-3 py-2 rounded-2xl text-sm">
+                        <input id="bkashTrx" placeholder="Transaction ID" class="border px-3 py-2 rounded-2xl text-sm font-mono">
+                    </div>
+                </div>
+                
+                <div id="form-nagad" class="payment-form hidden">...</div>
+                <div id="form-crypto" class="payment-form hidden">...</div>
+                
+                <button onclick="submitPaymentProof()" 
+                        class="mt-5 w-full py-3.5 bg-emerald-600 text-white font-extrabold rounded-3xl">
+                    পেমেন্ট প্রুফ সাবমিট করুন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-8 text-xs text-slate-500">
+        © 2026 GlowStock BD • Google Sign-In + Admin Approval System
+    </footer>
+
+    <script>
+        // Tailwind + basic setup
+        function initTailwind() {
+            // same as before
+        }
+        
+        let currentUser = null;
+        let currentMethod = 'bkash';
+
+        // Google Sign-In Handler
+        function handleGoogleSignIn(response) {
+            // Decode JWT to get user info (simple way)
+            const payload = JSON.parse(atob(response.credential.split('.')[1]));
+            
+            currentUser = {
+                email: payload.email,
+                name: payload.name,
+                photo: payload.picture
+            };
+            
+            // Show user info in navbar
+            document.getElementById('signInButton').classList.add('hidden');
+            const userInfo = document.getElementById('userInfo');
+            userInfo.classList.remove('hidden');
+            userInfo.classList.add('flex');
+            
+            document.getElementById('userName').innerText = currentUser.name;
+            document.getElementById('userEmail').innerText = currentUser.email;
+            document.getElementById('userPhoto').src = currentUser.photo;
+            
+            // Save to localStorage
+            localStorage.setItem('glowstock_user', JSON.stringify(currentUser));
+            
+            // Optional: Show success toast
+            console.log('%c[Google Sign-In] User logged in:', 'color:#166534', currentUser.email);
+        }
+        
+        function signOut() {
+            currentUser = null;
+            localStorage.removeItem('glowstock_user');
+            document.getElementById('userInfo').classList.add('hidden');
+            document.getElementById('signInButton').classList.remove('hidden');
+        }
+        
+        // Check if user already logged in
+        function checkExistingLogin() {
+            const saved = localStorage.getItem('glowstock_user');
+            if (saved) {
+                currentUser = JSON.parse(saved);
+                document.getElementById('signInButton').classList.add('hidden');
+                const userInfo = document.getElementById('userInfo');
+                userInfo.classList.remove('hidden');
+                userInfo.classList.add('flex');
+                
+                document.getElementById('userName').innerText = currentUser.name;
+                document.getElementById('userEmail').innerText = currentUser.email;
+                document.getElementById('userPhoto').src = currentUser.photo;
+            }
+        }
+        
+        function showMyPurchases() {
+            const modal = document.getElementById('myPurchasesModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            if (!currentUser) {
+                document.getElementById('notLoggedIn').classList.remove('hidden');
+                document.getElementById('loggedInPurchases').classList.add('hidden');
+                return;
+            }
+            
+            document.getElementById('notLoggedIn').classList.add('hidden');
+            document.getElementById('loggedInPurchases').classList.remove('hidden');
+            
+            document.getElementById('dashName').innerText = currentUser.name;
+            document.getElementById('dashEmail').innerText = currentUser.email;
+            document.getElementById('dashPhoto').src = currentUser.photo;
+            
+            // Fetch orders from Google Sheet via Apps Script
+            fetchOrdersForUser(currentUser.email);
+        }
+        
+        function hideMyPurchases() {
+            const modal = document.getElementById('myPurchasesModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+        
+        async function fetchOrdersForUser(email) {
+            const container = document.getElementById('ordersList');
+            container.innerHTML = `<div class="text-center py-6"><i class="fa-solid fa-spinner fa-spin text-2xl text-indigo-500"></i></div>`;
+            
+            // IMPORTANT: Replace with your deployed Apps Script Web App URL
+            const APPS_SCRIPT_URL = "https://script.google.com/macros/s/YOUR_SCRIPT_ID_HERE/exec";
+            
+            try {
+                const res = await fetch(`${APPS_SCRIPT_URL}?action=getOrders&email=${encodeURIComponent(email)}`);
+                const orders = await res.json();
+                
+                if (!orders || orders.length === 0) {
+                    container.innerHTML = `<div class="text-center py-8 text-slate-500">এখনো কোনো অর্ডার পাওয়া যায়নি।</div>`;
+                    return;
+                }
+                
+                let html = '';
+                orders.forEach(order => {
+                    const isPaid = order.status === 'paid';
+                    html += `
+                        <div class="border rounded-2xl p-4 ${isPaid ? 'border-emerald-200 bg-emerald-50' : 'border-slate-200'}">
+                            <div class="flex justify-between">
+                                <div>
+                                    <div class="font-semibold">${order.method} • ${order.amount} টাকা</div>
+                                    <div class="text-xs text-slate-500">${new Date(order.timestamp).toLocaleDateString()}</div>
+                                </div>
+                                <div>
+                                    ${isPaid 
+                                        ? `<span class="px-3 py-1 bg-emerald-600 text-white text-xs rounded-2xl">Approved</span>` 
+                                        : `<span class="px-3 py-1 bg-amber-500 text-white text-xs rounded-2xl">Pending Admin Approval</span>`}
+                                </div>
+                            </div>
+                            
+                            ${isPaid && order.driveLink ? `
+                                <a href="${order.driveLink}" target="_blank" 
+                                   class="mt-3 inline-flex items-center gap-x-2 text-emerald-700 font-semibold text-sm hover:underline">
+                                    <i class="fa-solid fa-download"></i> 
+                                    <span>Google Drive লিংক দেখুন / ডাউনলোড করুন</span>
+                                </a>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            } catch (e) {
+                container.innerHTML = `<div class="text-red-500 text-sm">ডাটা লোড করতে সমস্যা হয়েছে। Apps Script URL চেক করো।</div>`;
+            }
+        }
+        
+        // Payment method + submit functions (same as prototype, shortened here for space)
+        function selectPaymentMethod(method) { /* ... same code ... */ }
+        function submitPaymentProof() { /* ... same as before, but prefill email from currentUser if logged in ... */ }
+        function closeBuyModal() { /* ... */ }
+        
+        function init() {
+            initTailwind();
+            checkExistingLogin();
+            
+            // Pre-fill email if user is logged in when opening buy modal
+            const buyBtn = document.querySelector('button[onclick*="buyModal"]');
+            if (buyBtn) {
+                buyBtn.addEventListener('click', () => {
+                    if (currentUser) {
+                        setTimeout(() => {
+                            const emailInput = document.getElementById('buyerEmail');
+                            if (emailInput) emailInput.value = currentUser.email;
+                        }, 300);
+                    }
+                });
+            }
+            
+            console.log('%c[GlowStock] Google Sign-In + My Purchases ready', 'color:#64748b');
+        }
+        
+        window.onload = init;
+    </script>
+</body>
+</html>
